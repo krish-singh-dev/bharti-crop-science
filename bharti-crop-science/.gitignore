@@ -1,7 +1,28 @@
+# Dependencies
 node_modules/
+
+# Builds
 dist/
+.vite/
+
+# Environment variables
 .env
 .env.local
+.env.*.local
+!.env.example
+!.env.production.example
+
+# Logs & coverage
 *.log
+npm-debug.log*
 coverage/
+
+# Playwright E2E artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# OS & editor files
 .DS_Store
+Thumbs.db
