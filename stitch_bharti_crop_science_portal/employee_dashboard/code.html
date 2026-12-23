@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard — Bharti Crop Science Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002204',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#002204',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#462B00',
+        'error': '#D32F2F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#680008',
+        'surface': '#F5F7F5',
+        'on-surface': '#1F2933',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF2ED',
+        'surface-container': '#DCE5D6',
+        'surface-container-high': '#C8D5C4',
+        'on-surface-variant': '#555F6B',
+        'outline': '#717A6D',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-surface flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Rahul Sharma</span>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Employee</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">23 Dec 2026</span>
+        </div>
+      </div>
+      <a href="#profile" aria-label="Open profile" class="w-11 h-11 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center shrink-0 hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 flex flex-col gap-5">
+      <!-- Greeting Header -->
+      <section class="flex flex-col gap-1">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Good morning, Rahul</h1>
+          <span class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface shrink-0" data-design-text-token="mono-md">BCS-014</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Wednesday, 23 Dec 2026 · Nashik Territory</p>
+      </section>
+
+      <!-- Today's KPI Summary Cards -->
+      <section aria-label="Today&#39;s Summary" class="grid grid-cols-1 gap-3">
+        <!-- Attendance Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm p-4 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s Attendance</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap Mark Attendance to record</span>
+          </div>
+          <span data-component-id="chip-not-marked" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md">Not Marked</span>
+          </span>
+        </article>
+
+        <!-- Orders & Collection 2-col row -->
+        <div class="grid grid-cols-2 gap-3">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm p-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s Orders</span>
+            <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹68,450</p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 orders submitted</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm p-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s Collection</span>
+            <p class="font-display text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹45,200</p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 payments recorded</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Quick Actions" class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Actions</h2>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-lg">Mark Attendance</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-3 py-3 rounded bg-surface-container-lowest text-primary border border-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-lg">Add Order</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-3 py-3 rounded bg-surface-container-lowest text-primary border border-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg">Add Collection</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Orders -->
+      <section aria-label="Recent Orders" class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Orders</h2>
+          <a href="#my-orders" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">View all</a>
+        </div>
+        <ul class="divide-y divide-outline-variant">
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Kisan Agro Kendra</span>
+              <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">ORD-2044 · 6 items</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">₹18,500</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Shree Ganesh Krishi</span>
+              <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">ORD-2041 · 8 items</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">₹22,400</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Patel Fertilizers</span>
+              <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">ORD-2038 · 4 items</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">₹15,300</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Green Valley Agro</span>
+              <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">ORD-2035 · 3 items</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-on-surface tabular-nums shrink-0" data-design-text-token="body-md">₹12,250</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Collections -->
+      <section aria-label="Recent Collections" class="bg-surface-container-lowest rounded border border-outline-variant shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Collections</h2>
+          <a href="#my-collections" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">View all</a>
+        </div>
+        <ul class="divide-y divide-outline-variant">
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Kisan Agro Kendra</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">COL-892 · UPI</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-primary tabular-nums shrink-0" data-design-text-token="body-md">₹15,000</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Shree Ganesh Krishi</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">COL-889 · Cash</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-primary tabular-nums shrink-0" data-design-text-token="body-md">₹12,200</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Jai Kisan Traders</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">COL-885 · Bank Transfer</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-primary tabular-nums shrink-0" data-design-text-token="body-md">₹10,000</span>
+          </li>
+          <li class="px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Patel Fertilizers</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">COL-881 · Cheque</span>
+            </div>
+            <span class="font-body text-body-md font-semibold text-primary tabular-nums shrink-0" data-design-text-token="body-md">₹8,000</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Employee Navigation" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="#home" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#attendance" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+      </a>
+      <a href="#orders" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="#collections" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Collect</span>
+      </a>
+      <a href="#profile" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

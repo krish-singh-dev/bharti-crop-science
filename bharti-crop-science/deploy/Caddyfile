@@ -1,0 +1,26 @@
+# Caddyfile for Bharti Crop Science Operations Portal
+# Caddy automatically provisions and renews HTTPS certificates.
+# Replace portal.bharticrop.com and the root path as needed.
+
+portal.bharticrop.com {
+    encode gzip zstd
+
+    # Security headers
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    # Reverse proxy API requests to Node/Express backend
+    handle /api/* {
+        reverse_proxy 127.0.0.1:5001
+    }
+
+    # Serve built Vite frontend with SPA fallback
+    handle {
+        root * /var/www/bharti-crop-science/frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+}

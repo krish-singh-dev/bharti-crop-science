@@ -1,0 +1,16 @@
+# Backend Configuration
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb+srv://singharvindkumar724_db_user:tVrStfE1emTFb27M@cluster0.y5f8cwi.mongodb.net/
+JWT_SECRET=RY1kQh6IFWzUi3QBeLoR3On0c5XFVcfyFtGgjrSd4wp
+JWT_EXPIRES_IN=7d
+CORS_ORIGIN=http://localhost:5173
+COMPANY_TIMEZONE=Asia/Kolkata
+COOKIE_NAME=bcs_token
+
+# Initial Admin Bootstrap (used by npm run seed)
+SEED_ADMIN_EMP_ID=BCS-ADMIN-001
+SEED_ADMIN_NAME=System Administrator
+SEED_ADMIN_EMAIL=admin@bharticrop.local
+SEED_ADMIN_PHONE=9876543210
+SEED_ADMIN_PASSWORD=ChangeMe@12345
