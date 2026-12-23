@@ -12,7 +12,6 @@ import {
   LogOut,
   Menu,
   X,
-  Sprout,
 } from 'lucide-react';
 import { useAuth } from '../app/AuthContext';
 
@@ -50,9 +49,11 @@ export default function DashboardLayout() {
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       <div className="px-5 py-4 border-b border-slate-200 flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-md bg-forest-800 text-white flex items-center justify-center">
-          <Sprout className="w-5 h-5" />
-        </div>
+        <img
+          src="/logo.jpg"
+          alt="Bharti Crop Science"
+          className="w-9 h-9 rounded-md object-contain bg-white border border-slate-100 shrink-0"
+        />
         <div>
           <Link to={isAdmin ? '/admin' : '/employee'} className="text-sm font-bold text-slate-900 block leading-tight">
             Bharti Crop Science
@@ -138,7 +139,11 @@ export default function DashboardLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-2">
-            <Sprout className="w-5 h-5 text-forest-800" />
+            <img
+              src="/logo.jpg"
+              alt="Bharti Crop Science"
+              className="w-7 h-7 rounded object-contain bg-white"
+            />
             <span className="font-bold text-sm text-slate-900">Bharti Crop Science</span>
           </div>
           <button
